@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random String Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Random String Generator</h1>
+
+    
+    <section class="card">
+      <label for="output" class="label">Generated String</label>
+
+      <div class="output-row">
+        <input id="output" class="output" type="text" readonly />
+        <button id="copyBtn" class="btn" aria-label="Copy to clipboard">Copy</button>
+      </div>
+
+      
+      <div class="strength">
+        <span class="strength-label">Strength:</span>
+        <div class="bars" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+        <span id="strengthText" class="strength-text" aria-live="polite"></span>
+      </div>
+    </section>
+
+    
+    <section class="card">
+      <h2 class="subheading">Options</h2>
+
+      
+      <div class="row">
+        <label for="length" class="label">Length</label>
+        <div class="length-control">
+          <input id="length" type="range" min="4" max="64" value="12" />
+          <output id="lengthValue">12</output>
+        </div>
+      </div>
+
+      
+      <fieldset class="grid">
+        <legend class="label">Include characters</legend>
+
+        <label class="check">
+          <input type="checkbox" id="upper" checked />
+          Uppercase (A–Z)
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="lower" checked />
+          Lowercase (a–z)
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="nums" checked />
+          Numbers (0–9)
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="syms" checked />
+          Symbols (!@#$…)
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="excludeSimilar" />
+          Exclude similar (O, 0, I, l, 1)
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn primary">Generate</button>
+      </div>
+
+      <p id="warning" class="warning" role="alert" hidden>
+        Please select at least one character set.
+      </p>
+    </section>
+  </main>
+
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
